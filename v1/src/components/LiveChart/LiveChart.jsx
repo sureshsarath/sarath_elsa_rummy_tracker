@@ -13,7 +13,7 @@ import { calculateCumulativeSeries } from '../../utils/gameLogic';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
-const colors = ['#2563eb', '#db2777'];
+const colors = ['#F2875C', '#76AB00'];
 const MAX_SCORE_LINE = 300;
 const SCORE_AXIS_MAX = 350;
 
@@ -48,7 +48,7 @@ ChartJS.register(maxScoreLinePlugin);
 export default function LiveChart({ game, title = 'Score Chart' }) {
   const series = calculateCumulativeSeries(game);
   const labels = series.map((point) => `R${point.roundNumber}`);
-  const chartWidth = Math.max(560, labels.length * 34);
+  const chartWidth = Math.max(980, labels.length * 44);
   const data = {
     labels,
     datasets: game.players.map((player, index) => ({

@@ -50,7 +50,7 @@ export default function ScoreTable({ game, onAddRound, onUndo, onNotesChange }) 
         <textarea value={game.notes} onChange={(event) => onNotesChange(event.target.value)} rows="3" />
       </label>
 
-      <div className="table-wrap">
+      <div className="table-wrap rounds-table-wrap">
         <table>
           <thead>
             <tr>

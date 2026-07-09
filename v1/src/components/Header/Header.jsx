@@ -6,7 +6,7 @@ export default function Header({ tabs, activeTab, onTabChange }) {
       <div className="brand">
         <BarChart3 size={28} aria-hidden="true" />
         <div>
-          <h1>Sarath Elsa Personal Rummy Tracker</h1>
+          <h1>Personal Rummy Tracker</h1>
           {/* <p>Two-player Indian Rummy scorekeeping</p> */}
         </div>
       </div>

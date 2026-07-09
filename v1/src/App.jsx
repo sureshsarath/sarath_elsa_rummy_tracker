@@ -27,9 +27,11 @@ export default function App() {
       <main className="main-content">
         {activeTab === 'Game' && (
           <div className="dashboard-grid">
-            <section className="stack">
+            <section className="stack dashboard-summary">
               <CurrentGame game={state.currentGame} />
               <DealerPanel game={state.currentGame} onDealerChange={actions.changeDealer} />
+            </section>
+            <section className="dashboard-rounds">
               <ScoreTable
                 game={state.currentGame}
                 onAddRound={actions.addRound}
@@ -37,7 +39,9 @@ export default function App() {
                 onNotesChange={actions.updateNotes}
               />
             </section>
-            <LiveChart game={state.currentGame} title="Live Score" />
+            <section className="dashboard-progress">
+              <LiveChart game={state.currentGame} title="Live Score" />
+            </section>
           </div>
         )}
         {activeTab === 'History' && <History history={state.history} />}

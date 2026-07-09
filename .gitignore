@@ -1,1 +1,3 @@
 /.agents
+v1/node_modules/
+v1/vite-dev*.log

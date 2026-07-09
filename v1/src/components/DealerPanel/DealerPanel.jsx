@@ -15,7 +15,7 @@ export default function DealerPanel({ game, onDealerChange }) {
         <Metric label="Current Dealer" value={getNextDealer(game)} />
         <Metric label="Next Dealer" value={game.players[(game.dealerIndex + game.rounds.length + 1) % game.players.length]} />
         <label className="field">
-          Manual dealer
+          First dealer
           <select value={game.dealerIndex} onChange={(event) => onDealerChange(event.target.value)}>
             {game.players.map((player, index) => (
               <option value={index} key={player}>
