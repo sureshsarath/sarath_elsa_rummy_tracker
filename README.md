@@ -1,6 +1,6 @@
 # Personal Rummy Tracker
 
-A static React app for tracking two-player Indian Rummy games between Elsa and Sarath.
+A static React app for tracking Rummy scores. Originally built for me and my wife, but currently supports up to 6 players.
 
 The app lives in `v1/` and is deployed to GitHub Pages with GitHub Actions.
 
