@@ -16,9 +16,13 @@ const tabs = ['Game', 'History', 'Statistics', 'Settings'];
 export default function App() {
   const [activeTab, setActiveTab] = useState('Game');
   const { state, actions } = useRummyState();
-  const stats = useMemo(
-    () => calculateStats(state.history, state.settings.players),
+  const statsPlayers = useMemo(
+    () => [...new Set([...state.settings.players, ...state.history.flatMap((game) => game.players || [])])],
     [state.history, state.settings.players],
+  );
+  const stats = useMemo(
+    () => calculateStats(state.history, statsPlayers),
+    [state.history, statsPlayers],
   );
 
   return (
@@ -45,7 +49,7 @@ export default function App() {
           </div>
         )}
         {activeTab === 'History' && <History history={state.history} />}
-        {activeTab === 'Statistics' && <Statistics stats={stats} players={state.settings.players} />}
+        {activeTab === 'Statistics' && <Statistics stats={stats} players={statsPlayers} />}
         {activeTab === 'Settings' && (
           <Settings
             state={state}

@@ -255,7 +255,7 @@ p {
 }
 
 .summary-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
 
 .two-col {
@@ -263,7 +263,7 @@ p {
 }
 
 .player-score-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   margin-top: 16px;
 }
 
@@ -314,6 +314,7 @@ p {
   display: block;
   margin-top: 6px;
   font-size: 1.25rem;
+  overflow-wrap: anywhere;
 }
 
 .player-score {
@@ -353,9 +354,13 @@ textarea {
 
 .round-form {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
   align-items: end;
+}
+
+.round-form .primary-button {
+  align-self: end;
 }
 
 .notes-field {
@@ -480,8 +485,34 @@ tbody tr:nth-child(even) {
 }
 
 .settings-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   margin-top: 18px;
+}
+
+.settings-section {
+  margin-top: 18px;
+}
+
+.settings-subtitle {
+  margin-bottom: 0;
+}
+
+.player-setting-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 8px;
+  align-items: end;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--panel);
+  color: var(--muted);
 }
 
 .action-row {

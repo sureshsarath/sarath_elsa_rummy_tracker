@@ -1,8 +1,12 @@
 import { RotateCcw, Plus } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function ScoreTable({ game, onAddRound, onUndo, onNotesChange }) {
   const [scores, setScores] = useState(game.players.map(() => ''));
+
+  useEffect(() => {
+    setScores((current) => game.players.map((_, index) => current[index] || ''));
+  }, [game.players]);
 
   const submitRound = (event) => {
     event.preventDefault();
@@ -64,7 +68,7 @@ export default function ScoreTable({ game, onAddRound, onUndo, onNotesChange }) 
           <tbody>
             {game.rounds.length === 0 ? (
               <tr>
-                <td colSpan={4} className="empty-cell">
+                <td colSpan={game.players.length + 2} className="empty-cell">
                   No rounds yet.
                 </td>
               </tr>
@@ -73,8 +77,8 @@ export default function ScoreTable({ game, onAddRound, onUndo, onNotesChange }) 
                 <tr key={round.id}>
                   <td>{round.roundNumber}</td>
                   <td>{round.dealer}</td>
-                  {round.scores.map((score, index) => (
-                    <td key={`${round.id}-${game.players[index]}`}>{score}</td>
+                  {game.players.map((player, index) => (
+                    <td key={`${round.id}-${player}`}>{round.scores[index] || 0}</td>
                   ))}
                 </tr>
               ))

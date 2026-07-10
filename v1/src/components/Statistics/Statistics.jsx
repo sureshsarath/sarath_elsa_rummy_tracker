@@ -10,6 +10,7 @@ export default function Statistics({ stats, players }) {
           <Metric label="Longest Game" value={stats.longestGame} />
           <Metric label="Shortest Game" value={stats.shortestGame} />
           <Metric label="Largest Margin" value={stats.largestWinningMargin} />
+          <Metric label="Longest Win Streak" value={stats.totalLongestWinningStreak} />
         </div>
       </section>
 
@@ -21,6 +22,7 @@ export default function Statistics({ stats, players }) {
             <div className="summary-grid two-col">
               <Metric label="Win Percentage" value={`${playerStats.winPercentage}%`} />
               <Metric label="Average Final Score" value={playerStats.averageFinalScore} />
+              <Metric label="Avg Losing Round Score" value={playerStats.averageLosingScore} />
               <Metric label="Total Points" value={playerStats.totalPoints} />
               <Metric label="Avg Points/Round" value={playerStats.averagePointsPerRound} />
               <Metric label="Current Streak" value={stats.currentWinningStreak[playerStats.player] || 0} />

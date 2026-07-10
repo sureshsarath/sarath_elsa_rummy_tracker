@@ -5,7 +5,14 @@ export const calculateStats = (history, players) => {
     const games = history.filter((game) => game.players.includes(player));
     const wins = games.filter((game) => game.winner === player).length;
     const finalScores = games.map((game) => game.finalScores[game.players.indexOf(player)] || 0);
+    const losingRoundScores = games.flatMap((game) => {
+      const playerIndex = game.players.indexOf(player);
+      return game.rounds
+        .filter((round) => Number(round.scores[playerIndex] || 0) > Math.min(...round.scores.map((score) => Number(score) || 0)))
+        .map((round) => Number(round.scores[playerIndex]) || 0);
+    });
     const totalPoints = finalScores.reduce((sum, value) => sum + value, 0);
+    const totalLosingRoundPoints = losingRoundScores.reduce((sum, value) => sum + value, 0);
     const rounds = games.reduce((sum, game) => sum + game.roundsPlayed, 0);
 
     return {
@@ -14,13 +21,14 @@ export const calculateStats = (history, players) => {
       wins,
       winPercentage: percent(wins, games.length),
       averageFinalScore: games.length ? Math.round(totalPoints / games.length) : 0,
+      averageLosingScore: losingRoundScores.length ? Math.round(totalLosingRoundPoints / losingRoundScores.length) : 0,
       totalPoints,
       averagePointsPerRound: rounds ? Math.round(totalPoints / rounds) : 0,
     };
   });
 
   const sortedByRounds = [...history].sort((a, b) => b.roundsPlayed - a.roundsPlayed);
-  const margins = history.map((game) => Math.abs(game.finalScores[0] - game.finalScores[1]));
+  const margins = history.map((game) => Math.max(...game.finalScores) - Math.min(...game.finalScores));
   const streaks = getStreaks(history, players);
 
   return {
@@ -34,6 +42,7 @@ export const calculateStats = (history, players) => {
     largestWinningMargin: margins.length ? Math.max(...margins) : 0,
     currentWinningStreak: streaks.current,
     longestWinningStreak: streaks.longest,
+    totalLongestWinningStreak: Math.max(0, ...Object.values(streaks.longest)),
   };
 };
 

@@ -21,7 +21,7 @@ export default function CurrentGame({ game }) {
         <Metric label="Round" value={game.rounds.length + 1} />
         <Metric label="Max Score" value={formatScore(game.maxScore)} />
         <Metric label="Dealer" value={getNextDealer(game)} />
-        <Metric label="Leader" value={leader} />
+        <Metric label="Lowest Score" value={leader} />
       </div>
 
       <div className="player-score-grid">

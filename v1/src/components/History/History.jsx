@@ -13,7 +13,9 @@ export default function History({ history }) {
   const filtered = useMemo(
     () =>
       history.filter((game) => {
-        const matchesQuery = `${game.gameNumber} ${game.winner} ${game.finalScores.join(' ')}`.toLowerCase().includes(query.toLowerCase());
+        const matchesQuery = `${game.gameNumber} ${game.winner} ${game.players.join(' ')} ${game.finalScores.join(' ')}`
+          .toLowerCase()
+          .includes(query.toLowerCase());
         const matchesWinner = winner === 'All' || game.winner === winner;
         return matchesQuery && matchesWinner;
       }),
@@ -66,7 +68,7 @@ export default function History({ history }) {
                     <td>{game.gameNumber}</td>
                     <td>{game.winner}</td>
                     <td>{new Date(game.completedAt).toLocaleDateString()}</td>
-                    <td>{game.finalScores.join(' - ')}</td>
+                    <td>{formatFinalScores(game)}</td>
                     <td>{game.roundsPlayed}</td>
                   </tr>
                 ))
@@ -93,7 +95,7 @@ function HistoryDetail({ game }) {
         <p className="eyebrow">Game {game.gameNumber}</p>
         <h2>{game.winner} won</h2>
         <div className="summary-grid">
-          <Metric label="Final Score" value={game.finalScores.join(' - ')} />
+          <Metric label="Final Score" value={formatFinalScores(game)} />
           <Metric label="Rounds" value={game.roundsPlayed} />
           <Metric label="Duration" value={`${Math.max(1, Math.round(game.durationMs / 60000))} min`} />
           <Metric label="Date" value={new Date(game.completedAt).toLocaleDateString()} />
@@ -118,8 +120,8 @@ function HistoryDetail({ game }) {
                 <tr key={round.id}>
                   <td>{round.roundNumber}</td>
                   <td>{round.dealer}</td>
-                  {round.scores.map((score, index) => (
-                    <td key={`${round.id}-${index}`}>{score}</td>
+                  {game.players.map((player, index) => (
+                    <td key={`${round.id}-${player}`}>{round.scores[index] || 0}</td>
                   ))}
                 </tr>
               ))}
@@ -129,6 +131,10 @@ function HistoryDetail({ game }) {
       </section>
     </section>
   );
+}
+
+function formatFinalScores(game) {
+  return game.players.map((player, index) => `${player}: ${game.finalScores[index] ?? 0}`).join(' | ');
 }
 
 function Metric({ label, value }) {
